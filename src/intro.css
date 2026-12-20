@@ -1,0 +1,58 @@
+/* Tallyveil's original offline welcome screen. The medallion is a native 3D render. */
+#tv-intro {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none;
+  margin: 0; border: 0; border-radius: 0; padding: 24px;
+  background: radial-gradient(ellipse at 50% 44%, #221733 0%, #0e0b14 38%, #08070c 74%);
+  color: #f7f5fb; isolation: isolate; overflow: auto; text-align: center;
+}
+#tv-intro:not([open]) { display: none; }
+#tv-intro[open] { display: grid; place-items: center; }
+#tv-intro::backdrop { background: #08070c; backdrop-filter: none; }
+.tv-intro-halo {
+  position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(1px 1px at 13% 29%, #d2bddc 75%, transparent),
+    radial-gradient(1px 1px at 25% 78%, #a984d6 75%, transparent),
+    radial-gradient(1px 1px at 78% 18%, #c49ee6 75%, transparent),
+    radial-gradient(1px 1px at 86% 64%, #d2bddc 75%, transparent);
+}
+.tv-intro-halo::before, .tv-intro-halo::after {
+  content: ""; position: absolute; left: 50%; top: 46%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%;
+}
+.tv-intro-halo::before {
+  width: min(77vw, 540px); border: 1px solid #9b79c32b;
+  box-shadow: 0 0 96px -30px #a66ade40, inset 0 0 84px -46px #c5a2f340;
+}
+.tv-intro-halo::after { width: min(89vw, 640px); border: 1px solid #cda76b15; }
+.tv-intro-content { display: grid; justify-items: center; align-content: center; gap: 4px; width: min(100%, 430px); padding-block: 16px 42px; }
+.tv-intro-wordmark {
+  margin: 0; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -.065em; line-height: 1.08; color: #faf7ff;
+  text-shadow: 0 5px 7px #030207, 0 10px 25px #000b, 0 0 26px #9669c65c;
+}
+.tv-intro-wordmark span { color: #f0c470; }
+.tv-intro-content picture { display: block; width: min(100%, 270px); }
+.tv-intro-medallion { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 12px 23px #0008); }
+.tv-intro-status { display: grid; gap: 12px; justify-items: center; }
+#tv-intro-context { color: #d5cee1; font-size: .9rem; margin: 0; }
+.tv-intro-track { width: 114px; height: 3px; border-radius: 3px; background: #493c5c; overflow: hidden; }
+.tv-intro-track div { height: 100%; width: 100%; background: #f0c470; border-radius: inherit; transform-origin: left; }
+.tv-intro-skip {
+  position: absolute; top: max(18px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right));
+  min-height: 44px; padding: 8px 14px; background: #1b1427; border: 1px solid #49375e;
+  border-radius: 8px; color: #e6d8f2; font-size: .85rem; font-weight: 600;
+}
+.tv-intro-skip:hover { background: #332442; }
+body:has(#tv-intro[open]) { overflow: hidden; }
+@media (max-height: 520px) {
+  .tv-intro-content { padding-block: 40px 10px; gap: 3px; }
+  .tv-intro-wordmark { font-size: 2rem; }
+  .tv-intro-content picture { width: min(100%, 170px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(#tv-intro[open]) .launch-copy { animation: none; }
+  #tv-intro[open] .tv-intro-track div { animation: tv-load 4.6s cubic-bezier(.25,.65,.45,1) both; }
+  #tv-intro[open].tv-intro-leaving { animation: tv-intro-out .24s ease both; }
+  #tv-intro[open].tv-intro-leaving::backdrop { animation: tv-intro-out .24s ease both; }
+  @keyframes tv-load { from { transform: scaleX(.025); } to { transform: scaleX(1); } }
+  @keyframes tv-intro-out { to { opacity: 0; } }
+}

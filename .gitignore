@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+wallet-profile*.json
+wallet-snapshot*.json
+quietclose-private-backup*.json
+Tallyveil-Private-Workspace*.json
+txids*.txt
+Zcash-Private-Workspace*.json

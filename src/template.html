@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Tallyveil is a private contribution accounting workspace for Zcash testnet.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+  <title>Tallyveil</title>
+  <style>/*__STYLES__*/</style>
+</head>
+<body>
+  <!--__INTRO__-->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M5 5.5h14M12 5.5v9M5.5 11l6.5 8 6.5-8"/></symbol>
+    <symbol id="i-overview" viewBox="0 0 24 24"><path d="m3 10 9-6 9 6v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 20v-6h6v6"/></symbol>
+    <symbol id="i-receive" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M8 4h12M8 12h12M8 20h12M4 4h.01M4 12h.01M4 20h.01"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M13 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8z"/><path d="M13 4v6h6M9 14h6m-6 3h4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="11" cy="17" r="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="3"/><path d="M20 10h-5a2 2 0 0 0 0 4h5M7 6l8-3"/><circle cx="15.5" cy="12" r=".5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.1.7-1.5.8-1.5 2m0 3h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.3 2.8 7.8 7 10 4.2-2.2 7-5.7 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to overview</a>
+  <header class="launch" aria-labelledby="launch-title" id="top">
+    <div class="launch-sky" aria-hidden="true"><div class="launch-orbit"></div></div>
+    <div class="launch-bar">
+      <a href="#top" class="launch-brand" aria-label="Tallyveil"><span class="brand-emblem"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span> Tallyveil</a>
+      <nav aria-label="Project navigation"><a href="#main">Workspace</a><a href="#committee">Report</a></nav>
+      <button class="launch-link" type="button" id="tv-intro-replay">Replay intro</button>
+    </div>
+    <div class="launch-copy">
+      <h1 id="launch-title">Private payments.<br><span>Clear totals.</span></h1>
+      <p>Reconcile shielded contributions using Zcash and share a campaign report with your committee.</p>
+      <a class="launch-action" href="#main">Open workspace</a>
+    </div>
+  </header>
+  <div class="app-shell">
+    <nav class="side-nav" aria-label="Wallet navigation">
+      <a class="nav-mark" href="#main" aria-label="Tallyveil overview">
+        <span class="brand-emblem"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span>
+        <span class="brand-name">Tallyveil</span>
+      </a>
+      <div class="nav-items">
+        <a class="nav-item" href="#main"><svg class="icon" aria-hidden="true"><use href="#i-overview"/></svg><span>Overview</span></a>
+        <button class="nav-item" id="nav-receive" type="button"><svg class="icon" aria-hidden="true"><use href="#i-receive"/></svg><span>Receive</span></button>
+        <a class="nav-item" href="#ledger"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span>Activity</span></a>
+        <a class="nav-item" href="#committee"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span>Reports</span></a>
+      </div>
+      <div class="nav-utilities">
+        <button class="nav-item" id="open-settings" type="button" aria-label="Campaign settings" title="Campaign settings"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></button>
+        <button class="nav-item nav-help" id="open-help" type="button"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span>Help</span></button>
+      </div>
+    </nav>
+    <main id="main" class="main" tabindex="-1">
+      <header class="topbar">
+        <div class="topbar-title">
+          <a href="#main" class="mobile-brand" aria-label="Tallyveil overview"><span class="brand-emblem"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span> Tallyveil</a>
+          <h2 class="workspace-title">Wallet overview</h2>
+          <p id="campaign-title"></p>
+        </div>
+        <div class="topbar-status">
+          <span class="testnet"><span class="status-dot" aria-hidden="true"></span> Testnet</span>
+          <span class="mode-chip" id="mode"></span>
+        </div>
+      </header>
+      <div class="toast" role="status" id="status"></div>
+      <div class="toast error" role="alert" id="alert"></div>
+      <div class="dashboard">
+        <div class="desk">
+          <section class="balance-card" aria-label="Confirmed credit">
+            <div class="balance-main">
+              <p class="eyebrow">Confirmed credit</p>
+              <p class="hero-number"><span id="credited"></span><small> ZEC</small></p>
+              <div class="meter" id="meter" role="progressbar" aria-label="Pledged amount credited" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+              <div class="meter-meta"><span id="goal"></span><span id="percentage"></span></div>
+            </div>
+            <div class="hero-actions">
+              <button class="button primary" type="button" id="new-pledge"><svg class="icon" aria-hidden="true"><use href="#i-receive"/></svg> Receive</button>
+              <button class="button outline" type="button" id="import-wallet"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Wallet evidence</button>
+            </div>
+          </section>
+          <section class="ledger glass" id="ledger" aria-labelledby="ledger-title">
+            <div class="card-heading activity-header">
+              <div><h2 id="ledger-title">Pledge activity</h2><p id="snapshot-label" class="secondary"></p></div>
+              <span id="funded-count" class="pill"></span>
+            </div>
+            <div class="ledger-body">
+              <table>
+                <thead><tr><th scope="col">Reference</th><th scope="col">Pledged</th><th scope="col">Confirmed</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Payment request</span></th></tr></thead>
+                <tbody id="ledger-body"></tbody>
+              </table>
+              <p class="empty" id="empty-ledger" hidden>Use Receive to create your first shielded payment request.</p>
+            </div>
+          </section>
+          <section class="chart-card glass" aria-labelledby="chart-title">
+            <div class="card-heading chart-heading">
+              <h2 id="chart-title">Reconciliation timeline</h2>
+              <button id="advance-demo" type="button" class="button compact"><span id="advance-label">Apply next demo snapshot</span></button>
+            </div>
+            <div class="plot">
+              <div class="axis-y" aria-hidden="true"><span id="chart-top">0.00</span><span>0.00</span></div>
+              <div class="plot-body">
+                <svg viewBox="0 0 600 114" preserveAspectRatio="none" class="plot-svg" role="img" aria-label="Confirmed credit over evidence checkpoints" id="chart-svg">
+                  <defs><linearGradient id="chart-fade" x2="0" y2="1"><stop offset="0%" stop-color="#f5c974" stop-opacity=".46"/><stop offset="100%" stop-color="#f5c974" stop-opacity=".02"/></linearGradient></defs>
+                  <path class="plot-grid" d="M10 12H590M10 61H590M10 110H590"/>
+                  <path id="chart-area" class="plot-area" fill="url(#chart-fade)"/>
+                  <path id="chart-line" class="plot-line" pathLength="1"/>
+                  <circle id="chart-dot" class="plot-dot" r="3.3"/>
+                </svg>
+                <div class="axis-x" id="chart-labels" aria-hidden="true"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <aside class="rail" aria-label="Evidence and reports">
+          <section class="review-card glass" aria-labelledby="review-title">
+            <div class="card-heading"><h2 id="review-title">Evidence review</h2><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span></div>
+            <dl class="review-metrics">
+              <div><dt>Pending credit</dt><dd id="pending-total"></dd></div>
+              <div><dt>Unmatched notes</dt><dd id="unmatched-count"></dd></div>
+              <div><dt>Duplicate notes</dt><dd id="duplicate-count"></dd></div>
+            </dl>
+            <p class="secondary review-note" id="exceptions" hidden></p>
+          </section>
+          <section class="summary glass" id="committee" aria-labelledby="summary-title">
+            <div class="card-heading"><h2 id="summary-title">Committee copy</h2><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg></span></div>
+            <dl class="summary-values">
+              <div><dt>Total pledged</dt><dd id="public-pledged"></dd></div>
+              <div><dt>Confirmed credit</dt><dd id="public-credited"></dd></div>
+            </dl>
+            <p class="secondary summary-note" id="summary-note"></p>
+            <button class="button outline wide" type="button" id="review-summary"><span id="review-summary-label">Review closeout</span></button>
+          </section>
+        </aside>
+      </div>
+      <footer class="page-footer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Independent testnet workspace for Zcash Build Weekend</footer>
+    </main>
+  </div>
+  <input id="snapshot-file" type="file" accept=".json,application/json" class="sr-only" tabindex="-1">
+  <input id="backup-file" type="file" accept=".json,application/json" class="sr-only" tabindex="-1">
+  <dialog id="pledge-dialog" aria-labelledby="pledge-title">
+    <form id="pledge-form">
+      <div class="dialog-heading"><h2 id="pledge-title">Receive ZEC</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+      <p>Set an amount to create a shielded testnet payment request.</p>
+      <label for="amount">Pledged amount (ZEC)</label>
+      <input id="amount" name="amount" inputmode="decimal" placeholder="0.05" autocomplete="off" maxlength="17" required>
+      <p id="pledge-error" class="form-error" role="alert"></p>
+      <button class="button primary" type="submit">Create payment request</button>
+    </form>
+  </dialog>
+  <dialog id="request-dialog" aria-labelledby="request-title">
+    <div class="dialog-heading"><h2 id="request-title">Receive ZEC</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <p id="request-guide"></p>
+    <div class="request-panel">
+      <figure id="request-code" class="request-qr">
+        <svg id="request-qr" class="qr-code" role="img" aria-labelledby="qr-label" shape-rendering="crispEdges"><rect id="qr-paper" fill="#fff"/><path id="qr-ink" fill="#121712"/></svg>
+        <figcaption id="qr-label"></figcaption>
+      </figure>
+      <dl class="request-values">
+        <div><dt>Amount</dt><dd id="request-amount"></dd></div>
+        <div><dt>Shielded memo</dt><dd id="request-memo"></dd></div>
+        <div><dt>Testnet receiving address</dt><dd id="request-address"></dd></div>
+      </dl>
+    </div>
+    <label for="request-uri">ZIP 321 payment link</label>
+    <textarea rows="3" readonly id="request-uri" spellcheck="false"></textarea>
+    <div class="dialog-actions">
+      <button class="button primary" type="button" id="copy-uri">Copy payment link</button>
+      <button class="button outline" type="button" id="copy-memo">Copy memo</button>
+      <button class="button outline" type="button" id="copy-address">Copy address</button>
+      <a id="wallet-link" class="button outline" href="#">Open wallet</a>
+    </div>
+    <p id="request-status" class="form-status" role="status"></p>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><h2 id="settings-title">Campaign settings</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <p>This tab holds your campaign. A private backup includes pledges, wallet evidence and any frozen committee copy.</p>
+    <div class="dialog-actions">
+      <button class="button outline" type="button" id="export-backup">Download private backup</button>
+      <button class="button outline" type="button" id="restore-backup">Restore backup</button>
+    </div>
+    <form id="campaign-form" class="campaign-form">
+      <h3>Start a testnet campaign</h3>
+      <label for="campaign-name">Campaign name</label>
+      <input id="campaign-name" minlength="3" maxlength="48" required placeholder="Campus Winter Aid">
+      <label for="wallet-profile">Orchard wallet profile (JSON)</label>
+      <input id="wallet-profile" type="file" accept=".json,application/json">
+      <label for="manual-address">Or enter your shielded testnet receiving address</label>
+      <input id="manual-address" spellcheck="false" autocomplete="off" maxlength="1024" placeholder="utest1…">
+      <p class="field-help">For manual entry, use a wallet address with an Orchard receiver. Wallet profiles come from the Zallet adapter.</p>
+      <p id="campaign-error" class="form-error" role="alert"></p>
+      <button class="button primary" type="submit">Open testnet campaign</button>
+    </form>
+  </dialog>
+  <dialog id="wallet-dialog" aria-labelledby="wallet-title">
+    <div class="dialog-heading"><h2 id="wallet-title">Wallet evidence</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <p>Import a snapshot from Zallet or record a shielded incoming payment shown by your wallet.</p>
+    <button class="button outline" type="button" id="choose-snapshot">Import Zallet snapshot</button>
+    <p id="wallet-error" class="form-error" role="alert"></p>
+    <form id="receipt-form" class="campaign-form">
+      <h3>Record a wallet payment</h3>
+      <p class="field-help">Use a single-output payment you checked in your receiving testnet wallet. Entries are attributed to the treasurer.</p>
+      <label for="receipt-txid">Transaction ID</label>
+      <input id="receipt-txid" name="txid" maxlength="64" autocomplete="off" required>
+      <label for="receipt-memo">Received memo</label>
+      <input id="receipt-memo" name="memo" maxlength="64" autocomplete="off" required>
+      <div class="form-grid">
+        <div><label for="receipt-amount">Received ZEC</label><input id="receipt-amount" name="amount" inputmode="decimal" maxlength="17" required></div>
+        <div><label for="receipt-confirmations">Confirmations</label><input id="receipt-confirmations" name="confirmations" inputmode="numeric" maxlength="8" required></div>
+      </div>
+      <p id="receipt-error" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button primary" type="submit">Record wallet payment</button>
+        <button class="button outline" id="remove-receipt" type="button" hidden>Remove by transaction ID</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title">How this workspace works</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <ol class="help-list">
+      <li>Create a pledge and share its ZIP 321 request with the payer privately.</li>
+      <li>Import a Zallet snapshot or record a payment from your receiving wallet. The ledger matches shielded memos and applies a two-confirmation threshold.</li>
+      <li>Review unmatched notes and excess credit. When pending credit clears and at least three references have confirmed credit, freeze the committee copy and save a private backup.</li>
+    </ol>
+    <p class="field-help">The committee copy relies on the treasurer’s evidence. Its two totals are exact. Sharing back-to-back totals can expose a contribution.</p>
+  </dialog>
+  <dialog id="summary-dialog" aria-labelledby="closeout-title">
+    <div class="dialog-heading"><h2 id="closeout-title">Committee copy</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <p id="closeout-source" class="eyebrow"></p>
+    <dl class="summary-values">
+      <div><dt>Total pledged</dt><dd id="closeout-pledged"></dd></div>
+      <div><dt>Confirmed credit</dt><dd id="closeout-credited"></dd></div>
+    </dl>
+    <p id="closeout-message" class="secondary"></p>
+    <div id="closeout-exception-group" hidden>
+      <p id="closeout-exceptions"></p>
+      <label class="check-label"><input type="checkbox" id="ack-exclusions"> I reviewed the excluded amounts</label>
+    </div>
+    <p id="closeout-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="button primary" type="button" id="freeze-report">Freeze committee copy</button>
+      <button class="button primary" type="button" id="export-summary" hidden>Download committee copy</button>
+    </div>
+  </dialog>
+  <script type="module">/*__SCRIPT__*/</script>
+</body>
+</html>
