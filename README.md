@@ -205,6 +205,9 @@ Tallyveil is an independent project developed for Zcash Build Weekend 2026. Code
 
 This project is distributed under the [MIT License](LICENSE).
 
+## 🎬 Demo Video
+
+[Watch the project demonstration video](https://drive.google.com/file/d/1PlQ4gwYipRUG6V9wt23DUH7iUaXdk9yW/view?usp=sharing)
 ---
 
 <div align="center">
